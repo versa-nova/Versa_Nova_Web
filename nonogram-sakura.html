@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<!-- Primary Meta Tags -->
+<title>Nonogram Sakura | Versa Nova</title>
+<meta content="Nonogram Sakura - Solve. Relax. Discover Sakura." name="title"/>
+<meta content="Nonogram Sakura is a relaxing mobile puzzle game combining classic Nonogram logic with a beautiful Sakura-inspired visual experience." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://versanova.de/nonogram-sakura.html" rel="canonical"/>
+<!-- Open Graph / Facebook -->
+<meta content="website" property="og:type"/>
+<meta content="https://versanova.de/nonogram-sakura.html" property="og:url"/>
+<meta content="Nonogram Sakura - Solve. Relax. Discover Sakura." property="og:title"/>
+<meta content="A relaxing Nonogram puzzle game inspired by the beauty of Sakura. Solve the grid, reveal the image, feel the calm." property="og:description"/>
+<meta content="https://versanova.de/assets/NGsakura/Logo.png" property="og:image"/>
+<!-- Favicon -->
+<link href="assets/VN_favicon.png" rel="icon" type="image/png"/>
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<!-- Bootstrap Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet"/>
+<!-- AOS Animation -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+<!-- Custom CSS -->
+<link href="main.css" rel="stylesheet"/>
+<style>
+        .project-hero {
+            min-height: 82vh;
+            padding: 140px 0 110px;
+            background:
+                radial-gradient(ellipse at center, rgba(18, 10, 34, .94) 0%, rgba(18, 10, 34, .76) 34%, rgba(18, 10, 34, .18) 72%, rgba(18, 10, 34, .28) 100%),
+                linear-gradient(90deg, rgba(13, 10, 30, .28), rgba(24, 12, 43, .12), rgba(20, 10, 35, .25)),
+                url('assets/NGsakura/poster/Nonogram-Sakura-Hero-Background.png') center 48% / cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            background-attachment: scroll;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .project-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(236, 72, 153, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(109, 40, 217, 0.35) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(212, 175, 55, 0.18) 0%, transparent 50%);
+            animation: pulse 6s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        .project-hero { min-height: 82vh; }
+        .project-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(12, 8, 25, .08), transparent 58%, rgba(12, 8, 25, .38));
+        }
+        .ngs-petal-layer {
+            position: absolute;
+            inset: -12% 0 0;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .ngs-petal {
+            position: absolute;
+            top: -12%;
+            left: var(--left);
+            width: var(--size);
+            height: calc(var(--size) * .68);
+            border-radius: 100% 0 100% 0;
+            background: linear-gradient(135deg, rgba(255,235,248,.98), rgba(244,105,183,.82) 62%, rgba(190,95,220,.72));
+            box-shadow: 0 0 12px rgba(255,150,215,.48);
+            opacity: 0;
+            transform: rotate(var(--rotation));
+            animation: sakuraFall var(--duration) linear var(--delay) infinite;
+        }
+        @keyframes sakuraFall {
+            0% { opacity: 0; transform: translate3d(0,-8vh,0) rotate(var(--rotation)); }
+            8% { opacity: .9; }
+            50% { transform: translate3d(var(--sway),50vh,0) rotate(calc(var(--rotation) + 190deg)); }
+            90% { opacity: .8; }
+            100% { opacity: 0; transform: translate3d(calc(var(--sway) * -1),112vh,0) rotate(calc(var(--rotation) + 390deg)); }
+        }
+        .hero-content { width: 100%; }
+        .hero-content .container { max-width: 1050px; }
+        .hero-content h1 { text-shadow: 0 5px 28px rgba(0,0,0,.65); }
+        .hero-content .lead, .hero-content .fs-5 { text-shadow: 0 3px 18px rgba(0,0,0,.8); }
+        .ngs-store-buttons { display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:18px; margin-top:32px; }
+        .ngs-store-btn {
+            display:inline-flex; align-items:center; justify-content:center; gap:12px;
+            min-width:174px; min-height:88px; padding:17px 19px;
+            border-radius:18px; font-weight:700; text-decoration:none;
+            transition:transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+            box-shadow:0 12px 32px rgba(0,0,0,.34);
+            line-height:1.25;
+        }
+        .ngs-store-btn:hover { transform:translateY(-5px); box-shadow:0 16px 38px rgba(183,105,255,.3); }
+        .ngs-store-btn.android { background:#fff; color:#171326; }
+        .ngs-store-btn.ios { background:rgba(20,15,35,.78); color:#fff; border:1px solid rgba(226,181,255,.78); backdrop-filter:blur(12px); }
+        .ngs-store-btn i { font-size:1.65rem; flex:0 0 auto; }
+        .ngs-store-btn span { text-align:left; }
+        .ngs-store-btn small { font-size:.68rem; letter-spacing:.08em; margin-bottom:4px; }
+        @media (max-width: 576px) {
+            .project-hero { min-height: 76vh; padding: 125px 0 82px; background-position: 48% center; }
+            .hero-content h1 { font-size: clamp(2.35rem, 10vw, 3.2rem); }
+            .ngs-icon-tile { width:60px; height:auto; margin-right:9px; }
+            .ngs-store-buttons { gap:12px; }
+            .ngs-store-btn { min-width:145px; min-height:82px; padding:14px 13px; gap:9px; border-radius:15px; }
+            .ngs-store-btn i { font-size:1.4rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ngs-petal { animation: none; display: none; }
+            .ngs-store-btn { transition: none; }
+        }
+        .ngs-gallery { background:linear-gradient(180deg,#121329,#1b1534); color:#fff; }
+        .ngs-gallery-card { height:100%; overflow:hidden; border-radius:18px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); box-shadow:0 14px 35px rgba(0,0,0,.2); }
+        .ngs-gallery-card img { display:block; width:100%; height:100%; max-height:440px; object-fit:cover; transition:transform .4s; }
+        .ngs-gallery-card:hover img { transform:scale(1.035); }
+        .ngs-gallery .wide-shot img { aspect-ratio:16/9; object-fit:cover; }
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: white;
+        }
+
+        .ngs-icon-tile {
+            height: 70px;
+            width: 70px;
+            vertical-align: middle;
+            margin-right: 18px;
+            filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.45));
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            height: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 40px rgba(109, 40, 217, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .ngs-journey-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .ngs-journey-step {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            padding: .65rem 1.3rem;
+            font-size: .95rem;
+            font-weight: 600;
+            color: #f0d9ff;
+            white-space: nowrap;
+        }
+
+        .ngs-journey-arrow {
+            color: #ec4899;
+            font-size: 1.1rem;
+        }
+
+        .ngs-token-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 25px;
+            height: 100%;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .ngs-token-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(236, 72, 153, 0.4);
+        }
+
+        .ngs-token-card img {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4));
+        }
+
+        .ngs-tagline-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #ec4899;
+            border-radius: 10px;
+            padding: 1.5rem 1.8rem;
+            font-size: 1.15rem;
+            font-style: italic;
+            color: #f3e8ff;
+            height: 100%;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #4c1d95 0%, #be185d 100%);
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+        }
+    
+
+        /* ===== Nonogram Sakura visual refresh ===== */
+        :root {
+            --ngs-ink: #100d20;
+            --ngs-night: #17132b;
+            --ngs-panel: rgba(255,255,255,.055);
+            --ngs-line: rgba(232,190,255,.16);
+            --ngs-pink: #f28acb;
+            --ngs-lilac: #c6a0ff;
+            --ngs-text: #f8f3ff;
+            --ngs-muted: #c7bdd8;
+        }
+        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+        body {
+            background: var(--ngs-ink);
+            color: var(--ngs-text);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+            letter-spacing: -.012em;
+        }
+        body::selection { background: rgba(242,138,203,.35); }
+        .navbar {
+            background: rgba(15,11,30,.76) !important;
+            border-bottom: 1px solid rgba(255,255,255,.09);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            padding-block: 12px;
+            transition: background .25s ease, box-shadow .25s ease;
+        }
+        .navbar .navbar-brand { gap: 10px; }
+        .navbar .nav-link {
+            color: rgba(255,255,255,.82) !important;
+            font-size: .92rem;
+            font-weight: 550;
+            padding: .65rem .85rem !important;
+            border-radius: 999px;
+            transition: color .2s ease, background .2s ease;
+        }
+        .navbar .nav-link:hover, .navbar .nav-link:focus-visible {
+            color: #fff !important;
+            background: rgba(242,138,203,.12);
+        }
+        .navbar .btn-custom { border: 1px solid rgba(220,175,255,.4); }
+        .project-hero {
+            min-height: min(850px, 94vh);
+            padding: 150px 0 115px;
+            background-position: center 48%;
+        }
+        .project-hero::before {
+            background:
+                linear-gradient(90deg, rgba(12,8,25,.35), rgba(12,8,25,.06) 48%, rgba(12,8,25,.22)),
+                radial-gradient(ellipse at 50% 48%, rgba(19,10,35,.58), transparent 68%);
+            animation: heroGlow 9s ease-in-out infinite alternate;
+        }
+        @keyframes heroGlow { from { opacity:.62; } to { opacity:1; } }
+        .hero-content .container { max-width: 1000px; }
+        .hero-content h1 {
+            font-size: clamp(2.8rem, 6vw, 5.2rem);
+            letter-spacing: -.055em;
+            margin-bottom: 1.15rem !important;
+            text-shadow: 0 8px 36px rgba(0,0,0,.52);
+        }
+        .hero-content .lead { font-size: clamp(1.3rem, 2.4vw, 1.85rem) !important; font-weight: 500; }
+        .hero-content .fs-5 { color: rgba(255,255,255,.88); font-size: clamp(1rem, 1.4vw, 1.18rem) !important; }
+        .ngs-store-buttons { gap: 14px; margin-top: 34px; }
+        .ngs-store-btn {
+            min-width: 166px;
+            min-height: 76px;
+            padding: 14px 20px;
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(0,0,0,.28), 0 0 0 1px rgba(255,255,255,.12);
+        }
+        .ngs-store-btn.android { background: #fff; color: #171326; }
+        .ngs-store-btn.ios { background: rgba(19,13,35,.7); border: 1px solid rgba(231,195,255,.75); }
+        .ngs-store-btn:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(193,117,255,.3); }
+        .ngs-icon-tile { width: 150px; height: auto; margin-right: 14px; }
+
+        /* Consistent section rhythm and visual hierarchy */
+        .project-hero + section,
+        .ngs-gallery,
+        .ngs-gallery + section,
+        .ngs-gallery + section + section,
+        .ngs-gallery + section + section + section,
+        .ngs-gallery + section + section + section + section {
+            position: relative;
+            overflow: hidden;
+        }
+        .project-hero + section {
+            background: linear-gradient(135deg, #17132c 0%, #211735 55%, #17132b 100%) !important;
+            padding-block: clamp(70px, 8vw, 112px) !important;
+        }
+        .project-hero + section .row { --bs-gutter-x: 3.5rem; }
+        .project-hero + section h2,
+        .ngs-gallery h2,
+        section h2.display-5 {
+            letter-spacing: -.04em;
+            line-height: 1.12;
+        }
+        .project-hero + section .lead { color: #f5d9ef; font-size: 1.25rem; }
+        .project-hero + section p:not(.lead) { color: rgba(245,239,255,.76); line-height: 1.85; }
+        .project-hero + section img { filter: drop-shadow(0 22px 50px rgba(0,0,0,.45)) !important; }
+        .ngs-gallery {
+            padding-block: clamp(68px, 8vw, 108px) !important;
+            background:
+                radial-gradient(ellipse at 10% 10%, rgba(133,76,173,.16), transparent 35%),
+                radial-gradient(ellipse at 90% 85%, rgba(224,94,164,.12), transparent 34%),
+                linear-gradient(180deg, #100e20, #19132d 55%, #141126);
+        }
+        .ngs-gallery .text-center { max-width: 760px; margin-inline: auto; }
+        .ngs-gallery .text-center > p:first-child { color: var(--ngs-pink) !important; letter-spacing: .2em; }
+        .ngs-gallery .lead { color: var(--ngs-muted) !important; font-size: 1.08rem; }
+        .ngs-gallery-card {
+            border: 1px solid rgba(232,190,255,.2);
+            border-radius: 22px;
+            background: rgba(255,255,255,.045);
+            box-shadow: 0 18px 48px rgba(0,0,0,.25);
+            transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+        }
+        .ngs-gallery-card:hover { transform: translateY(-5px); border-color: rgba(242,138,203,.62); box-shadow: 0 22px 52px rgba(0,0,0,.35), 0 0 28px rgba(195,126,255,.12); }
+        .ngs-gallery-card img { object-fit: cover; }
+        .ngs-gallery .wide-shot img { aspect-ratio: 16/9; }
+        .ngs-gallery .row.g-4:last-child .ngs-gallery-card img { aspect-ratio: 9/16; object-fit: cover; }
+
+        /* Feature cards */
+        .ngs-gallery ~ section {
+            padding-block: clamp(64px, 7vw, 96px) !important;
+            background: linear-gradient(145deg, #19142d, #211632 58%, #17132b) !important;
+            color: #fff;
+        }
+        .ngs-gallery ~ section:nth-of-type(even) { background: linear-gradient(145deg, #131126, #1d1732) !important; }
+        .feature-card, .ngs-token-card, .ngs-tagline-card {
+            border: 1px solid var(--ngs-line);
+            border-radius: 22px;
+            background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+            box-shadow: 0 16px 42px rgba(0,0,0,.16);
+            backdrop-filter: blur(12px);
+        }
+        .feature-card { padding: 34px 28px; }
+        .feature-card:hover, .ngs-token-card:hover { transform: translateY(-7px); border-color: rgba(242,138,203,.48); background: linear-gradient(145deg, rgba(242,138,203,.12), rgba(255,255,255,.035)); box-shadow: 0 22px 48px rgba(0,0,0,.25); }
+        .feature-icon { font-size: 2.65rem; margin-bottom: 22px; background: linear-gradient(135deg, #f7a5d7, #b995ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .feature-card h4, .ngs-token-card h5 { color: #fff; letter-spacing: -.02em; }
+        .feature-card p, .ngs-token-card p { color: rgba(245,239,255,.68); line-height: 1.7; }
+        .ngs-token-card { padding: 30px 24px; transition: .3s ease; }
+        .ngs-token-card img { width: 104px; height: 104px; }
+        .ngs-tagline-card { border-left: 0; border-top: 3px solid var(--ngs-pink); padding: 28px 30px; font-size: 1.08rem; font-style: normal; color: #f6eafa; }
+        .cta-section {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(70px, 8vw, 108px) 0;
+            background: radial-gradient(ellipse at 50% 0%, rgba(235,123,193,.25), transparent 50%), linear-gradient(125deg,#21143b,#49235f 52%,#792c65);
+        }
+        .cta-section h2 { letter-spacing: -.045em; }
+        .cta-section p { color: rgba(255,255,255,.8); }
+        .cta-section .btn { border-radius: 14px; font-weight: 650; padding: 15px 25px !important; margin: 5px !important; }
+        .footer {
+            background: #0e0c1b !important;
+            border-top: 1px solid rgba(255,255,255,.1);
+            padding-top: 58px;
+        }
+        .footer p { color: rgba(235,226,246,.62); line-height: 1.75; }
+        .footer h5 { color: #fff; font-weight: 650; margin-bottom: 20px; }
+        .footer a { color: rgba(238,226,249,.72); text-decoration: none; transition: color .2s ease; }
+        .footer a:hover { color: #f4a2d4; }
+        .footer hr { border-color: rgba(255,255,255,.12); }
+        .modal-content { border: 1px solid rgba(226,181,255,.28) !important; backdrop-filter: blur(18px); }
+        .cookie-banner, .cookie-modal-content { border-color: rgba(226,181,255,.25); }
+        .back-to-top { box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+        @media (max-width: 991.98px) {
+            .navbar-collapse { margin-top: 12px; padding: 12px; border-radius: 16px; background: rgba(17,12,32,.96); }
+            .navbar .nav-link { padding-inline: 12px !important; }
+        }
+        @media (max-width: 767.98px) {
+            .project-hero { min-height: 760px; min-height: 88svh; padding: 130px 0 88px; background-position: 52% center; }
+            .project-hero::before { background: linear-gradient(180deg,rgba(13,8,27,.42),rgba(13,8,27,.34) 55%,rgba(13,8,27,.5)); }
+            .hero-content h1 { font-size: clamp(2.35rem, 9vw, 3.5rem); }
+            .ngs-icon-tile { width: 70px; height: auto; margin-right: 8px; }
+            .project-hero + section .row { --bs-gutter-x: 1.5rem; }
+            .project-hero + section img { max-width: 245px !important; margin-top: 26px; }
+            .ngs-gallery-card { border-radius: 15px; }
+            .feature-card { padding: 28px 22px; }
+            .cta-section .btn { display: block; width: min(100%, 320px); margin: 10px auto !important; }
+            .footer { text-align: center; }
+            .footer-brand { justify-content: center; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
+
+    </style>
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+<a class="navbar-brand" href="index.html">
+<img alt="Versa Nova Logo" class="navbar-logo" src="assets/VN-logo-navbar.png"/>
+<div class="brand-text">
+<div class="brand-name">VERSA NOVA</div>
+<div class="brand-tagline">media &amp; entertainment</div>
+</div>
+</a>
+<button aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#navbarNav" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item">
+<a class="nav-link" data-translate="nav_home" href="index.html">Home</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" data-translate="nav_about" href="index.html#about">About</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" data-translate="nav_projects" href="index.html#projects">Projects</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" data-translate="nav_partners" href="index.html#partners">Partners &amp; Investors</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" data-translate="nav_contact" href="index.html#contact">Contact</a>
+</li>
+<li class="nav-item">
+<a class="nav-link btn-custom ms-lg-3" data-translate="nav_cta" href="index.html#contact">Get Started</a>
+</li>
+<li class="nav-item dropdown">
+<a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="languageDropdown" role="button">
+<i class="bi bi-translate"></i> <span id="currentLang">DE</span>
+</a>
+<ul aria-labelledby="languageDropdown" class="dropdown-menu dropdown-menu-end">
+<li><a class="dropdown-item" href="#" data-language="en"><img alt="English" src="https://flagcdn.com/w20/gb.png" width="20"/> English</a></li>
+<li><a class="dropdown-item" href="#" data-language="de"><img alt="Deutsch" src="https://flagcdn.com/w20/de.png" width="20"/> Deutsch</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="project-hero">
+<div aria-hidden="true" class="ngs-petal-layer">
+<span class="ngs-petal" style="--left:5%;--size:13px;--duration:13s;--delay:-2s;--rotation:22deg;--sway:42px"></span>
+<span class="ngs-petal" style="--left:14%;--size:18px;--duration:17s;--delay:-11s;--rotation:65deg;--sway:-58px"></span>
+<span class="ngs-petal" style="--left:24%;--size:11px;--duration:15s;--delay:-7s;--rotation:12deg;--sway:35px"></span>
+<span class="ngs-petal" style="--left:34%;--size:16px;--duration:19s;--delay:-14s;--rotation:48deg;--sway:-44px"></span>
+<span class="ngs-petal" style="--left:45%;--size:12px;--duration:14s;--delay:-5s;--rotation:80deg;--sway:52px"></span>
+<span class="ngs-petal" style="--left:57%;--size:19px;--duration:18s;--delay:-9s;--rotation:32deg;--sway:-60px"></span>
+<span class="ngs-petal" style="--left:68%;--size:12px;--duration:16s;--delay:-13s;--rotation:15deg;--sway:40px"></span>
+<span class="ngs-petal" style="--left:78%;--size:17px;--duration:20s;--delay:-4s;--rotation:58deg;--sway:-48px"></span>
+<span class="ngs-petal" style="--left:89%;--size:14px;--duration:15s;--delay:-10s;--rotation:28deg;--sway:55px"></span>
+<span class="ngs-petal" style="--left:96%;--size:10px;--duration:18s;--delay:-6s;--rotation:72deg;--sway:-35px"></span>
+</div>
+<div class="hero-content">
+<div class="container">
+    <img alt="Nonogram Sakura" class="ngs-icon-tile" height="558" src="assets/NGsakura/Logo.png" width="566"/>
+<h1 class="display-2 fw-bold mb-4" data-aos="fade-up">
+Nonogram Sakura
+                </h1>
+<p class="lead fs-3 mb-4" data-aos="fade-up" data-aos-delay="100" data-translate="ngs_hero_subtitle">Solve. Relax. Discover Sakura.</p>
+<p class="fs-5 mb-5" data-aos="fade-up" data-aos-delay="200" data-translate="ngs_hero_tech">A Relaxing Nonogram Puzzle Inspired by the Beauty of Sakura</p>
+<div class="ngs-store-buttons" data-aos="fade-up" data-aos-delay="300">
+<a aria-label="Get Nonogram Sakura on Google Play" class="ngs-store-btn android" href="https://play.google.com/store/apps/details?id=de.versanova.nonogramsakura" rel="noopener noreferrer" target="_blank">
+<i class="bi bi-google-play"></i><span><small class="d-block fw-normal">GET IT ON</small>Google Play</span>
+</a>
+<button class="ngs-store-btn ios" data-bs-target="#iosComingSoonModal" data-bs-toggle="modal" type="button">
+<i class="bi bi-apple"></i><span><small class="d-block fw-normal">COMING SOON</small>App Store</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Overview Section -->
+<section class="py-5" style="background: #16213e; color: white;">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-lg-6" data-aos="fade-right">
+<h2 class="display-5 fw-bold mb-4">
+<span data-translate="ngs_what_title" style="background: linear-gradient(135deg, #a855f7, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                            What is Nonogram Sakura?
+                        </span>
+</h2>
+<p class="lead mb-4" data-translate="ngs_what_lead">
+                        A relaxing Nonogram puzzle game inspired by the beauty of Sakura.
+                    </p>
+<p class="mb-3" data-translate="ngs_what_desc1">
+                        Puzzle games are often designed around competition, speed or difficulty. Nonogram Sakura takes a different direction — built around slowing down, thinking, discovering and relaxing. Every solved puzzle gradually reveals a beautiful hidden image.
+                    </p>
+<p class="mb-4" data-translate="ngs_what_desc2">
+                        Classic Nonogram gameplay wrapped in a relaxing Sakura-inspired world — turning a traditional logic puzzle into something calm, beautiful and enjoyable to return to, again and again.
+                    </p>
+<p class="mb-0">
+<strong data-translate="ngs_status">Status:</strong> Available on Android · iOS under review | <strong data-translate="ngs_platform">Platform:</strong> iOS &amp; Android
+                    </p>
+</div>
+<div class="col-lg-6 text-center" data-aos="fade-left">
+<img alt="Nonogram Sakura emblem" height="558" src="assets/NGsakura/Logo.png" style="width: 70%; max-width: 360px; height: auto; filter: drop-shadow(0 25px 60px rgba(0,0,0,0.45));" width="566"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Game Screenshots & Artwork -->
+<section class="ngs-gallery py-5">
+<div class="container">
+<div class="text-center mb-5" data-aos="fade-up">
+<p class="text-uppercase small fw-bold mb-2" style="letter-spacing:.18em;color:#f0a6d0">A closer look</p>
+<h2 class="display-5 fw-bold">Step into the Sakura world</h2>
+<p class="lead text-white-50">Explore the puzzles, levels and little details waiting inside the game.</p>
+</div>
+<div class="row g-4 align-items-stretch mb-4">
+<div class="col-lg-7" data-aos="fade-up"><div class="ngs-gallery-card wide-shot"><img alt="Nonogram Sakura game artwork" loading="lazy" src="assets/NGsakura/poster/Nonogram Sakura_ Neon Puzzle Paradise-feature.png"/></div></div>
+<div class="col-lg-5" data-aos="fade-up" data-aos-delay="100"><div class="ngs-gallery-card wide-shot"><img alt="Nonogram Sakura gameplay feature artwork" loading="lazy" src="assets/NGsakura/poster/Neon Sakura Nonogram Adventure.png"/></div></div>
+</div>
+<div class="row g-4">
+<div class="col-6 col-md-4 col-lg-2" data-aos="fade-up"><div class="ngs-gallery-card"><img alt="Nonogram Sakura main menu" loading="lazy" src="assets/NGsakura/poster/NGMain.png"/></div></div>
+<div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="50"><div class="ngs-gallery-card"><img alt="Choose a level" loading="lazy" src="assets/NGsakura/poster/NGLevels.png"/></div></div>
+<div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="100"><div class="ngs-gallery-card"><img alt="Nonogram puzzle gameplay" loading="lazy" src="assets/NGsakura/poster/NGPuzzle.png"/></div></div>
+<div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="150"><div class="ngs-gallery-card"><img alt="Gem wallet" loading="lazy" src="assets/NGsakura/poster/NGGemWallet.png"/></div></div>
+<div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="200"><div class="ngs-gallery-card"><img alt="Heart wallet" loading="lazy" src="assets/NGsakura/poster/NGHeartWallet.png"/></div></div>
+<div class="col-6 col-md-4 col-lg-2" data-aos="fade-up" data-aos-delay="250"><div class="ngs-gallery-card"><img alt="Game themes and settings" loading="lazy" src="assets/NGsakura/poster/NGTheme.png"/></div></div>
+</div>
+</div>
+</section>
+<!-- Emotional Pillars -->
+<section class="py-5" style="background: linear-gradient(180deg, #16213e 0%, #1a1a2e 100%);">
+<div class="container">
+<h2 class="text-center display-5 fw-bold text-white mb-5" data-aos="fade-up" data-translate="ngs_pillars_title">
+                🌸 How It Feels to Play
+            </h2>
+<div class="row g-4">
+<div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+<div class="feature-card text-white text-center">
+<div class="feature-icon">
+<i class="bi bi-moon-stars"></i>
+</div>
+<h4 class="mb-3" data-translate="ngs_pillar1_title">Relaxation</h4>
+<p data-translate="ngs_pillar1_desc">Opening the game feels like a small break from everyday life</p>
+</div>
+</div>
+<div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+<div class="feature-card text-white text-center">
+<div class="feature-icon">
+<i class="bi bi-trophy"></i>
+</div>
+<h4 class="mb-3" data-translate="ngs_pillar2_title">Satisfaction</h4>
+<p data-translate="ngs_pillar2_desc">Solving a difficult puzzle gives a clear feeling of achievement</p>
+</div>
+</div>
+<div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+<div class="feature-card text-white text-center">
+<div class="feature-icon">
+<i class="bi bi-flower3"></i>
+</div>
+<h4 class="mb-3" data-translate="ngs_pillar3_title">Discovery</h4>
+<p data-translate="ngs_pillar3_desc">You never fully know what image you're creating until it's revealed</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Core Experience Journey -->
+
+<!-- Puzzle Tokens -->
+<section class="py-5" style="background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);">
+<div class="container">
+<h2 class="text-center display-5 fw-bold text-white mb-3" data-aos="fade-up" data-translate="ngs_tokens_title">
+                🀄 Puzzle Tokens
+            </h2>
+<p class="text-center text-white-50 mb-5" data-aos="fade-up" data-translate="ngs_tokens_subtitle">
+                Every mark you place on the grid comes to life with a hand-crafted Japanese-inspired token.
+            </p>
+<div class="row g-4">
+<div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+<div class="ngs-token-card">
+<img alt="Sakura Bloom token" height="645" loading="lazy" src="assets/NGsakura/coins/sakura.png" width="657"/>
+<h5 class="text-white mb-2" data-translate="ngs_token1_title">Sakura Bloom</h5>
+<p class="small text-white-50 mb-0" data-translate="ngs_token1_desc">Marks a filled cell — a small cherry blossom blooming across your grid</p>
+</div>
+</div>
+<div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+<div class="ngs-token-card">
+<img alt="Dragon's Mark token" height="666" loading="lazy" src="assets/NGsakura/coins/maybe.png" width="661"/>
+<h5 class="text-white mb-2" data-translate="ngs_token2_title">Dragon's Mark</h5>
+<p class="small text-white-50 mb-0" data-translate="ngs_token2_desc">Marks an uncertain cell — a watchful dragon holding your guess until you're sure</p>
+</div>
+</div>
+<div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+<div class="ngs-token-card">
+<img alt="Torii Gate token" height="615" loading="lazy" src="assets/NGsakura/coins/empty.png" width="612"/>
+<h5 class="text-white mb-2" data-translate="ngs_token3_title">Torii Gate</h5>
+<p class="small text-white-50 mb-0" data-translate="ngs_token3_desc">Marks an empty cell — a quiet gate reminding you where not to place a bloom</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Who It's For -->
+<section class="py-5" style="background: #16213e; color: white;">
+<div class="container">
+<h2 class="text-center display-5 fw-bold mb-5" data-aos="fade-up" data-translate="ngs_audience_title">
+                👥 Who It's For
+            </h2>
+<div class="row g-4">
+<div class="col-md-6" data-aos="fade-right">
+<div class="feature-card text-white text-center">
+<div class="feature-icon">
+<i class="bi bi-grid-3x3-gap"></i>
+</div>
+<h4 class="mb-3" data-translate="ngs_audience1_title">Casual Puzzle Players</h4>
+<p data-translate="ngs_audience1_desc">Fans of Sudoku, Picross, crosswords and other logic games looking for a new experience</p>
+</div>
+</div>
+<div class="col-md-6" data-aos="fade-left">
+<div class="feature-card text-white text-center">
+<div class="feature-icon">
+<i class="bi bi-cup-hot"></i>
+</div>
+<h4 class="mb-3" data-translate="ngs_audience2_title">Relaxation &amp; Cozy Game Players</h4>
+<p data-translate="ngs_audience2_desc">Players who love calm, beautiful and simple games that aren't overly competitive</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Brand Voice / Taglines -->
+<section class="py-5" style="background: linear-gradient(180deg, #16213e 0%, #1a1a2e 100%);">
+<div class="container">
+<h2 class="text-center display-5 fw-bold text-white mb-5" data-aos="fade-up" data-translate="ngs_taglines_title">
+                💬 Brand Voice
+            </h2>
+<div class="row g-4">
+<div class="col-md-6" data-aos="fade-up" data-aos-delay="0">
+<div class="ngs-tagline-card">"<span data-translate="ngs_tagline1">Solve. Relax. Discover Sakura.</span>"</div>
+</div>
+<div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+<div class="ngs-tagline-card">"<span data-translate="ngs_tagline2">Solve the puzzle. Reveal the beauty.</span>"</div>
+</div>
+<div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+<div class="ngs-tagline-card">"<span data-translate="ngs_tagline3">A little puzzle. A little peace.</span>"</div>
+</div>
+<div class="col-md-6" data-aos="fade-up" data-aos-delay="300">
+<div class="ngs-tagline-card">"<span data-translate="ngs_tagline4">Where logic meets Sakura.</span>"</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="cta-section">
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-lg-8" data-aos="fade-up">
+<h2 class="display-4 fw-bold mb-4" data-translate="ngs_cta_title">Ready for a Little Peace?</h2>
+<p class="lead mb-5" data-translate="ngs_cta_desc">
+                        Your next peaceful puzzle break is waiting. Start playing on Android, with the iOS version coming soon.
+                    </p>
+<a class="btn btn-light btn-lg px-5 py-3" href="https://play.google.com/store/apps/details?id=de.versanova.nonogramsakura" rel="noopener noreferrer" target="_blank">
+<i class="bi bi-google-play me-2"></i>Play on Google Play
+                    </a>
+<button class="btn btn-outline-light btn-lg px-5 py-3 ms-2" data-bs-target="#iosComingSoonModal" data-bs-toggle="modal" type="button">
+<i class="bi bi-apple me-2"></i>iOS coming soon
+                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="footer">
+<div class="container">
+<div class="row gy-4">
+<div class="col-lg-5">
+<div class="footer-brand">
+<img alt="Versa Nova Logo" class="footer-logo-img" src="assets/VN-logo-navbar.png"/>
+<div class="brand-text">
+<div class="brand-name">
+                            VERSA NOVA
+                        </div>
+<div class="brand-tagline">
+                            media &amp; entertainment
+                        </div>
+</div>
+</div>
+<p data-translate="footer_desc">
+                    Versa Nova is a Berlin-based media and technology company developing digital products and interactive entertainment across apps, AI, publishing and games.
+                </p>
+</div>
+<div class="col-lg-2 col-md-4">
+<h5 data-translate="footer_quick_links">
+                    Quick Links
+                </h5>
+<ul class="footer-links">
+<li>
+<a data-translate="nav_home" href="index.html">
+                            Home
+                        </a>
+</li>
+<li>
+<a data-translate="nav_about" href="index.html#about">
+                            About
+                        </a>
+</li>
+<li>
+<a data-translate="nav_products" href="index.html#products">
+                            Products
+                        </a>
+</li>
+<li>
+<a data-translate="nav_partnerships" href="index.html#partnerships">
+                            Partnerships
+                        </a>
+</li>
+</ul>
+</div>
+<div class="col-lg-2 col-md-4">
+<h5 data-translate="footer_company">
+                    Company
+                </h5>
+<ul class="footer-links">
+<li>
+<a data-translate="footer_contact_us" href="index.html#contact">
+                            Contact Us
+                        </a>
+</li>
+<li>
+<a data-translate="footer_impressum" href="impressum.html">
+                            Impressum
+                        </a>
+</li>
+<li>
+<a data-translate="footer_privacy" href="privacy.html">
+                            Privacy Policy
+                        </a>
+</li>
+<li>
+<a data-translate="footer_terms" href="terms.html">
+                            Terms of Use
+                        </a>
+</li>
+</ul>
+</div>
+<div class="col-lg-3 col-md-4">
+<h5 data-translate="footer_newsletter">
+                    Stay Updated
+                </h5>
+<p data-translate="footer_newsletter_desc">
+                    Subscribe for product and company updates.
+                </p>
+<form class="newsletter-form">
+<div class="input-group">
+<input class="form-control" data-translate-placeholder="footer_newsletter_placeholder" placeholder="Your email" type="email"/>
+<button aria-label="Subscribe" class="btn btn-primary" type="submit">
+<i class="bi bi-send"></i>
+</button>
+</div>
+</form>
+</div>
+</div>
+<hr class="my-4"/>
+<div class="row align-items-center">
+<div class="col-md-6 text-center text-md-start">
+<p class="mb-0" data-translate="footer_copyright">
+                    © 2026 Versa Nova. All rights reserved.
+                </p>
+</div>
+<div class="col-md-6 text-center text-md-end">
+<a data-translate="footer_impressum" href="impressum.html">
+                    Impressum
+                </a>
+
+                |
+
+                <a data-translate="footer_privacy" href="privacy.html">
+                    Privacy Policy
+                </a>
+
+                |
+
+                <a data-translate="footer_cookies" href="#" id="openCookieSettings">
+                    Cookie Settings
+                </a>
+
+                |
+
+                <a data-translate="footer_terms" href="terms.html">
+                    Terms of Use
+                </a>
+</div>
+</div>
+</div>
+</footer>
+<!-- iOS availability modal -->
+<div aria-hidden="true" aria-labelledby="iosComingSoonTitle" class="modal fade" id="iosComingSoonModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered"><div class="modal-content text-center border-0" style="background:#19152d;color:#fff;border-radius:22px;box-shadow:0 20px 70px rgba(0,0,0,.45)">
+<div class="modal-body p-5"><div class="mb-3" style="font-size:2.8rem;color:#f0a6d0"><i class="bi bi-stars"></i></div>
+<h3 class="fw-bold mb-3" id="iosComingSoonTitle">Almost ready for iOS.</h3>
+<p class="text-white-50 mb-4">Nonogram Sakura is currently under App Store review. The Sakura gates will open on iPhone soon. 🌸</p>
+<button class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal" type="button">Sounds good</button>
+</div></div></div>
+</div>
+<!-- Cookie Consent Banner -->
+<div class="cookie-banner" id="cookieBanner">
+<div class="cookie-banner-content">
+<div class="cookie-banner-text">
+<h4 data-translate="cookie_banner_title">We use cookies</h4>
+<p data-translate="cookie_banner_text">We use cookies and similar technologies to improve your experience, analyze site usage, and assist with our marketing efforts. You can manage your preferences at any time.</p>
+</div>
+<div class="cookie-banner-buttons">
+<button class="cookie-banner-btn cookie-banner-btn-primary" id="acceptAllBanner">
+<span data-translate="cookie_banner_accept">Accept All</span>
+</button>
+<button class="cookie-banner-btn cookie-banner-btn-secondary" id="rejectAllBanner">
+<span data-translate="cookie_banner_reject">Reject Non-Essential</span>
+</button>
+<button class="cookie-banner-btn cookie-banner-btn-outline" id="cookieSettingsBanner">
+<span data-translate="cookie_banner_settings">Cookie Settings</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Back to Top Button -->
+<button class="back-to-top" id="backToTop" title="Back to Top">
+<i class="bi bi-arrow-up"></i>
+</button>
+<!-- Cookie Settings Modal -->
+<div class="cookie-modal" id="cookieModal">
+<div class="cookie-modal-content">
+<div class="cookie-modal-header">
+<h2 data-translate="cookie_title">Cookie Settings</h2>
+<button class="cookie-close" id="closeCookieModal">×</button>
+</div>
+<div class="cookie-modal-body">
+<!-- Overview -->
+<section class="cookie-section">
+<h3 data-translate="cookie_overview">Overview</h3>
+<p data-translate="cookie_overview_text">This site uses cookies and similar technologies to ensure basic functionality, improve your experience, and provide analytics and marketing features. Use the controls below to manage which categories you allow.</p>
+</section>
+<!-- Cookie Categories -->
+<section class="cookie-section">
+<h3 data-translate="cookie_categories">Cookie categories</h3>
+<div class="cookie-category">
+<div class="cookie-category-header">
+<div>
+<h4 data-translate="cookie_essential">Essential</h4>
+<p data-translate="cookie_essential_desc">Required for site security, navigation, and basic functions. These cookies cannot be disabled.</p>
+</div>
+<label class="cookie-switch">
+<input checked="" disabled="" id="cookieEssential" type="checkbox"/>
+<span class="cookie-slider"></span>
+</label>
+</div>
+</div>
+<div class="cookie-category">
+<div class="cookie-category-header">
+<div>
+<h4 data-translate="cookie_preferences">Preferences</h4>
+<p data-translate="cookie_preferences_desc">Remember language, display preferences, and other choices to improve your experience.</p>
+</div>
+<label class="cookie-switch">
+<input id="cookiePreferences" type="checkbox"/>
+<span class="cookie-slider"></span>
+</label>
+</div>
+</div>
+<div class="cookie-category">
+<div class="cookie-category-header">
+<div>
+<h4 data-translate="cookie_analytics">Analytics</h4>
+<p data-translate="cookie_analytics_desc">Collect anonymous usage data to help us understand how the site is used and to improve performance.</p>
+</div>
+<label class="cookie-switch">
+<input id="cookieAnalytics" type="checkbox"/>
+<span class="cookie-slider"></span>
+</label>
+</div>
+</div>
+<div class="cookie-category">
+<div class="cookie-category-header">
+<div>
+<h4 data-translate="cookie_marketing">Marketing</h4>
+<p data-translate="cookie_marketing_desc">Enable personalized content, social media features, and advertising. These are only active with your consent.</p>
+</div>
+<label class="cookie-switch">
+<input id="cookieMarketing" type="checkbox"/>
+<span class="cookie-slider"></span>
+</label>
+</div>
+</div>
+</section>
+<!-- Your Choices -->
+<section class="cookie-section">
+<h3 data-translate="cookie_choices">Your choices</h3>
+<div class="cookie-buttons">
+<button class="cookie-btn cookie-btn-primary" id="acceptAllCookies">
+<span data-translate="cookie_accept_all">Accept all</span>
+</button>
+<button class="cookie-btn cookie-btn-secondary" id="rejectAllCookies">
+<span data-translate="cookie_reject_all">Reject all non‑essential</span>
+</button>
+</div>
+</section>
+<!-- How to Change or Withdraw Consent -->
+<section class="cookie-section">
+<h3 data-translate="cookie_change">How to change or withdraw consent</h3>
+<p data-translate="cookie_change_text">You can change your cookie settings at any time by clicking the Cookie Settings link in the footer or via your browser settings to block or delete cookies. Withdrawing consent will not affect processing already carried out while consent was valid.</p>
+</section>
+<!-- Third Parties -->
+<section class="cookie-section">
+<h3 data-translate="cookie_third_parties">Third parties and transfers</h3>
+<p data-translate="cookie_third_parties_text">Some cookies are set by third parties (analytics, social platforms, advertising partners). Where data is transferred outside the EEA, we rely on appropriate safeguards such as standard contractual clauses or adequacy decisions.</p>
+</section>
+<!-- Contact -->
+<section class="cookie-section">
+<h3 data-translate="cookie_contact">Contact</h3>
+<p data-translate="cookie_contact_text">For questions about cookies or data processing contact: info@versanova.de.</p>
+</section>
+</div>
+<div class="cookie-modal-footer">
+<button class="cookie-btn cookie-btn-primary" id="saveCookiePreferences">
+<span data-translate="cookie_save">Save Preferences</span>
+</button>
+<button class="cookie-btn cookie-btn-secondary" id="closeCookieModalFooter">
+<span data-translate="cookie_close">Close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- AOS Animation -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+    </script>
+<!-- Main JS -->
+<script src="main.js"></script>
+<!-- Translations -->
+<script src="translations.js?v=20261209-3"></script>
+</body>
+</html>
