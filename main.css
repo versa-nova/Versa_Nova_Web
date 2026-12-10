@@ -35,6 +35,10 @@ body {
 
 html {
     scroll-behavior: smooth;
+    /* AOS fade-left/right start translated ~100px off-screen. body-only overflow-x
+       doesn't stop mobile browsers from widening the layout viewport (which pushes
+       fixed elements like the navbar and back-to-top off-screen), so clip at the root too. */
+    overflow-x: hidden;
 }
 
 a {
@@ -3530,4 +3534,196 @@ section {
     .booksy-ecosystem-glow, .booksy-network-lines path, .booksy-network-lines circle,
     .booksy-float-symbol, .booksy-page-glint { animation: none !important; }
     .booksy-float-symbol { display: none; }
+}
+
+
+/* =====================================================================
+   PAGE-SPECIFIC RESPONSIVE FIXES
+   The project pages do not share the same hero markup or content widgets.
+   These rules intentionally adapt each page's existing components rather
+   than applying one generic hero size to every project.
+   ===================================================================== */
+
+/* Shared safety for project-page content */
+.project-hero .container,
+.project-hero .hero-content,
+.project-hero .hero-content * {
+    min-width: 0;
+}
+.project-hero .hero-content .container {
+    width: min(100% - 32px, 1140px);
+    margin-inline: auto;
+}
+.project-hero .badge {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+    margin: 4px !important;
+}
+.screenshot-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+.screenshot-item img,
+.rai-screen-card img,
+.rai-overview-card img,
+.character-card img,
+.enemy-card img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 991.98px) {
+    .project-hero {
+        min-height: 76svh;
+        padding: 120px 0 72px;
+    }
+    .project-hero .hero-content .container {
+        max-width: 760px;
+    }
+    .project-hero .hero-content h1 {
+        font-size: clamp(2.25rem, 6vw, 3.6rem);
+        line-height: 1.12;
+        overflow-wrap: anywhere;
+    }
+    .project-hero .hero-content .lead {
+        font-size: clamp(1.15rem, 3vw, 1.55rem) !important;
+    }
+    .project-hero .hero-content .fs-5 {
+        font-size: clamp(.98rem, 2vw, 1.1rem) !important;
+        line-height: 1.6;
+    }
+    .feature-card,
+    .character-card,
+    .enemy-card {
+        height: 100%;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .project-hero {
+        min-height: 0;
+        min-height: 76svh;
+        padding: 116px 0 64px;
+    }
+    .project-hero .hero-content {
+        width: 100%;
+        padding-inline: 8px;
+    }
+    .project-hero .hero-content .container {
+        width: 100%;
+        max-width: 620px;
+        padding-inline: 12px;
+    }
+    .project-hero .hero-content h1 {
+        font-size: clamp(2rem, 8.5vw, 3.1rem);
+        line-height: 1.12;
+        letter-spacing: -.03em;
+        margin-bottom: 1rem !important;
+    }
+    .project-hero .hero-content .lead {
+        margin-bottom: 1rem !important;
+        line-height: 1.5;
+    }
+    .project-hero .hero-content .fs-5 {
+        margin-bottom: 1.5rem !important;
+    }
+    .project-hero .hero-content .badge {
+        font-size: .82rem !important;
+        padding: .55rem .85rem !important;
+    }
+    .feature-card,
+    .character-card,
+    .enemy-card {
+        padding: 24px 20px;
+    }
+    .screenshot-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+    .screenshot-item {
+        width: 100%;
+        min-width: 0;
+    }
+    .rai-screen-card,
+    .rai-overview-card {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+    .cta-section .btn {
+        display: block;
+        width: min(100%, 320px);
+        margin: 10px auto !important;
+        white-space: normal;
+    }
+}
+
+/* Booksy Boutique: badges and screenshot gallery */
+@media (max-width: 767.98px) {
+    .page-booksy .project-hero { background-position: center; }
+    .page-booksy .project-hero .hero-content .container > div:last-child {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+    .page-booksy .screenshot-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Recipy.AI: icon and title need to wrap together on narrow screens */
+@media (max-width: 767.98px) {
+    .page-recipy .project-hero .hero-content h1 {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+    .page-recipy .rai-icon-tile {
+        width: clamp(48px, 13vw, 64px);
+        height: auto;
+        flex: 0 0 auto;
+        margin: 0;
+        border-radius: 14px;
+    }
+    .page-recipy .rai-screen-card,
+    .page-recipy .rai-overview-card {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Unite-7: responsive game logo, character cards and screenshot grid */
+@media (max-width: 767.98px) {
+    .page-unite7 .game-logo {
+        display: block;
+        width: min(78vw, 300px);
+        max-width: 100%;
+        height: auto;
+        margin: 0 auto 22px;
+    }
+    .page-unite7 .screenshot-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .page-unite7 .enemy-card {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .project-hero { padding: 108px 0 54px; }
+    .project-hero .hero-content .container { padding-inline: 8px; }
+    .project-hero .hero-content h1 { font-size: clamp(1.85rem, 9vw, 2.65rem); }
+    .project-hero .hero-content .lead { font-size: 1.05rem !important; }
+    .project-hero .hero-content .fs-5 { font-size: .94rem !important; }
+    .feature-card,
+    .character-card,
+    .enemy-card { padding: 20px 16px; }
+    .page-recipy .rai-icon-tile { width: 48px; border-radius: 12px; }
+    .page-unite7 .game-logo { width: min(74vw, 250px); }
 }
