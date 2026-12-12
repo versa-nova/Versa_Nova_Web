@@ -2181,6 +2181,29 @@ section {
     margin-bottom: 1.5rem
 }
 
+/* Rotating Versa Nova hero headlines */
+
+.vn-rotating-headline {
+    min-height: 3.06em;
+    transition: opacity .45s ease, transform .45s ease;
+}
+
+.vn-rotating-headline.is-changing {
+    opacity: 0;
+    transform: translateY(9px);
+}
+
+.vn-headline-highlight {
+    color: var(--vn-gold, #e1a730);
+    -webkit-text-fill-color: var(--vn-gold, #e1a730);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vn-rotating-headline {
+        transition: none;
+    }
+}
+
 .vn-hero-subtitle {
     font-size: 1.2rem;
     line-height: 1.8;

@@ -684,3 +684,36 @@ document.addEventListener('DOMContentLoaded', function() {
         if (core) core.style.transform = 'translate(-50%, -50%)';
     });
 });
+
+
+/* Rotate the four approved brand headlines in the home hero. */
+document.addEventListener('DOMContentLoaded', function () {
+    const headline = document.querySelector('.vn-rotating-headline');
+    if (!headline) return;
+
+    const slides = [
+        { before: 'We build ', highlight: 'digital products', after: ' & interactive experiences.' },
+        { before: 'Bringing ', highlight: 'Stories, People And Technology', after: ' Together.' },
+        { before: 'Interactive ', highlight: 'Worlds Designed', after: ' To Inspire And Entertain.' },
+        { before: 'Turning Ambitious Ideas Into ', highlight: 'Meaningful Digital', after: ' Products.' }
+    ];
+    const before = headline.querySelector('.vn-headline-before');
+    const highlight = headline.querySelector('.vn-headline-highlight');
+    const after = headline.querySelector('.vn-headline-after');
+    if (!before || !highlight || !after) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let index = 0;
+    if (reducedMotion) return;
+
+    window.setInterval(function () {
+        headline.classList.add('is-changing');
+        window.setTimeout(function () {
+            index = (index + 1) % slides.length;
+            before.textContent = slides[index].before;
+            highlight.textContent = slides[index].highlight;
+            after.textContent = slides[index].after;
+            headline.classList.remove('is-changing');
+        }, 460);
+    }, 4200);
+});
