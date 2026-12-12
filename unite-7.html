@@ -33,50 +33,102 @@
     
     <style>
         .project-hero {
-            min-height: 70vh;
-            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #0a0a1f 100%);
+            min-height: min(78vh, 820px);
+            height: min(78vh, 820px);
+            background: #050711;
             display: flex;
-            align-items: center;
+            align-items: flex-end;
             justify-content: center;
             position: relative;
             overflow: hidden;
+            isolation: isolate;
         }
-        
+
+        .project-hero-poster {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            z-index: -2;
+            animation: poster-drift 18s ease-in-out infinite alternate;
+            will-change: transform;
+            object-fit: cover;
+        }
+
         .project-hero::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(255, 0, 255, 0.1) 0%, transparent 50%);
-            animation: glow 4s ease-in-out infinite;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(ellipse at 18% 48%, rgba(0, 174, 255, .18), transparent 42%),
+                radial-gradient(ellipse at 82% 45%, rgba(235, 0, 255, .16), transparent 44%),
+                linear-gradient(180deg, rgba(3, 5, 15, .02) 35%, rgba(3, 5, 15, .92) 100%);
+            animation: glow 5s ease-in-out infinite;
         }
-        
+
         @keyframes glow {
-            0%, 100% { opacity: 0.5; }
-            50% { opacity: 0.8; }
+            0%, 100% { opacity: .72; }
+            50% { opacity: 1; }
         }
-        
-        .project-hero::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('assets/PU7/pu7_poster.png') center/cover;
-            opacity: 0.1;
-            filter: blur(3px);
+
+        @keyframes poster-drift {
+            from { transform: scale(1); }
+            to { transform: scale(1.055); }
         }
-        
+
         .hero-content {
             position: relative;
-            z-index: 2;
+            z-index: 1;
+            width: 100%;
             text-align: center;
             color: white;
+            padding: 2rem 1rem clamp(2.5rem, 6vh, 5rem);
+            text-shadow: 0 2px 18px rgba(0, 0, 0, .8);
+        }
+
+        .hero-content .lead { font-weight: 600; }
+
+        .hero-status-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: .65rem;
+            margin-top: 1.5rem;
+        }
+
+        .hero-status-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .55rem .95rem;
+            border: 1px solid rgba(255, 255, 255, .24);
+            border-radius: 999px;
+            background: rgba(10, 14, 30, .58);
+            color: rgba(255, 255, 255, .9);
+            font-size: .82rem;
+            font-weight: 600;
+            letter-spacing: .02em;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            cursor: default;
+            user-select: none;
+            pointer-events: none;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .18);
+        }
+
+        .hero-status-tag i { color: #5de7ff; }
+
+        @media (max-width: 767.98px) {
+            .project-hero { height: 72svh; min-height: 560px; }
+            .project-hero-poster { object-fit: cover; object-position: center 38%; }
+            .hero-content { padding-bottom: 2.4rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .project-hero-poster, .project-hero::before { animation: none; }
         }
         
         .game-logo {
@@ -288,15 +340,22 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="project-hero">
+    <section class="project-hero" aria-labelledby="pu7-hero-title">
+        <img
+            src="assets/PU7/pu7_poster.png"
+            alt="Project Unite-7 — neon blue and magenta game emblem poster"
+            class="project-hero-poster"
+            fetchpriority="high"
+            decoding="async"
+        >
         <div class="hero-content">
-            <div class="container">
-                <img src="assets/PU7/PU7-logo.png" alt="Project Unite-7 Logo" class="game-logo" data-aos="zoom-in">
-                <p class="lead fs-3 mb-4" data-aos="fade-up" data-aos-delay="100" data-translate="pu7_hero_subtitle">Cyberpunk 2D Platformer Game</p>
-                <p class="fs-5 mb-5" data-aos="fade-up" data-aos-delay="200" data-translate="pu7_hero_tech">Built with Godot 4.4 Engine</p>
-                <div data-aos="fade-up" data-aos-delay="300">
-                    <span class="badge bg-primary fs-6 px-4 py-2 me-2" data-translate="pu7_badge_demo">Demo in Preparation</span>
-                    <span class="badge bg-success fs-6 px-4 py-2" data-translate="pu7_badge_mobile">Mobile & Desktop</span>
+            <div class="container" data-aos="fade-up">
+                <h1 id="pu7-hero-title" class="visually-hidden">Project Unite-7</h1>
+                <p class="lead fs-3 mb-2" data-translate="pu7_hero_subtitle">Cyberpunk 2D Platformer Game</p>
+                <p class="fs-5 mb-0" data-translate="pu7_hero_tech">Built with Godot 4.4 Engine</p>
+                <div class="hero-status-tags" aria-label="Project status and platform">
+                    <span class="hero-status-tag"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span data-translate="pu7_badge_demo">Demo in Preparation</span></span>
+                    <span class="hero-status-tag"><i class="bi bi-phone" aria-hidden="true"></i><span data-translate="pu7_badge_mobile">Mobile &amp; Desktop</span></span>
                 </div>
             </div>
         </div>
@@ -326,7 +385,7 @@
                     </p>
                 </div>
                 <div class="col-lg-6" data-aos="fade-left">
-                    <img src="assets/PU7/pu7_poster.png" alt="Project Unite-7 Gameplay" class="img-fluid rounded-4 shadow-lg" style="border: 2px solid rgba(0, 255, 255, 0.3);">
+                    <img src="assets/PU7/pu7-logo.png" alt="Project Unite-7 Gameplay" class="img-fluid rounded-4 shadow-lg" style="border: 2px solid rgba(0, 255, 255, 0.3);">
                 </div>
             </div>
         </div>

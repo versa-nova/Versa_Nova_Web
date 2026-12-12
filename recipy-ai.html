@@ -33,55 +33,96 @@
 
     <style>
         .project-hero {
-            min-height: 70vh;
-            background: linear-gradient(135deg, #16a34a 0%, #f97316 55%, #fbbf24 100%);
+            height: min(78vh, 820px);
+            min-height: 560px;
+            background: #fff;
             display: flex;
-            align-items: center;
+            align-items: flex-end;
             justify-content: center;
             position: relative;
             overflow: hidden;
-            animation: gradientShift 8s ease infinite;
-            background-size: 200% 200%;
+            isolation: isolate;
         }
 
-        @keyframes gradientShift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
+        .project-hero-poster {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            z-index: -2;
+            animation: poster-drift 18s ease-in-out infinite alternate;
+            will-change: transform;
         }
 
         .project-hero::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background:
-                radial-gradient(circle at 20% 50%, rgba(22, 163, 74, 0.35) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(249, 115, 22, 0.3) 0%, transparent 50%),
-                radial-gradient(circle at 40% 20%, rgba(251, 191, 36, 0.25) 0%, transparent 50%);
-            animation: pulse 6s ease-in-out infinite;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(ellipse at 50% 45%, rgba(249, 115, 22, .07), transparent 58%);
+            animation: glow 5s ease-in-out infinite;
+            pointer-events: none;
         }
 
-        @keyframes pulse {
-            0%, 100% { opacity: 0.5; transform: scale(1); }
-            50% { opacity: 0.8; transform: scale(1.1); }
+        @keyframes glow {
+            0%, 100% { opacity: .65; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes poster-drift {
+            from { transform: scale(1); }
+            to { transform: scale(1.045); }
         }
 
         .hero-content {
             position: relative;
-            z-index: 2;
+            z-index: 1;
+            width: 100%;
             text-align: center;
-            color: white;
+            color: #172018;
+            padding: 1.5rem 1rem clamp(2rem, 5vh, 3.5rem);
         }
 
-        .rai-icon-tile {
-            height: 70px;
-            width: 70px;
-            border-radius: 18px;
-            vertical-align: middle;
-            margin-right: 18px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+        .hero-status-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: .65rem;
+            margin-top: 0;
+        }
+
+        .hero-status-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: .55rem .95rem;
+            border: 1px solid rgba(22, 101, 52, .2);
+            border-radius: 999px;
+            background: rgba(240, 253, 244, .92);
+            color: #166534;
+            font-size: .82rem;
+            font-weight: 650;
+            letter-spacing: .02em;
+            cursor: default;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .hero-status-tag.cross-platform {
+            border-color: rgba(194, 65, 12, .2);
+            background: rgba(255, 247, 237, .94);
+            color: #9a3412;
+        }
+
+        @media (max-width: 767.98px) {
+            .project-hero { height: 72svh; min-height: 460px; }
+            .project-hero-poster { object-position: center; }
+            .hero-content { padding-bottom: 1.5rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .project-hero-poster, .project-hero::before { animation: none; }
         }
 
         .feature-card {
@@ -224,17 +265,19 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="project-hero">
+    <section class="project-hero" aria-label="Recipy.AI">
+        <img
+            src="assets/RecipyAI/logo_blue.png"
+            alt="Recipy.AI — AI-powered recipe discovery and cooking"
+            class="project-hero-poster"
+            fetchpriority="high"
+            decoding="async"
+        >
         <div class="hero-content">
-            <div class="container">
-                <h1 class="display-2 fw-bold mb-4" data-aos="fade-up">
-                    <img src="assets/RecipyAI/icon.png" alt="Recipy.AI" class="rai-icon-tile" width="1254" height="1254">Recipy.AI
-                </h1>
-                <p class="lead fs-3 mb-4" data-aos="fade-up" data-aos-delay="100" data-translate="rai_hero_subtitle">AI-Powered Recipe Discovery & Cooking App</p>
-                <p class="fs-5 mb-5" data-aos="fade-up" data-aos-delay="200" data-translate="rai_hero_tech">Built with Ionic React, Node.js, Express, MongoDB & Google Gemini AI</p>
-                <div data-aos="fade-up" data-aos-delay="300">
-                    <span class="badge bg-success fs-6 px-4 py-2 me-2" data-translate="rai_badge_dev">In Development</span>
-                    <span class="badge bg-warning text-dark fs-6 px-4 py-2" data-translate="rai_badge_crossplatform">Cross-Platform</span>
+            <div class="container" data-aos="fade-up">
+                <div class="hero-status-tags" aria-label="Projektstatus">
+                    <span class="hero-status-tag" aria-disabled="true" data-translate="rai_badge_dev">In Development</span>
+                    <span class="hero-status-tag cross-platform" aria-disabled="true" data-translate="rai_badge_crossplatform">Cross-Platform</span>
                 </div>
             </div>
         </div>

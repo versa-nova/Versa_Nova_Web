@@ -2890,7 +2890,6 @@ section {
 .vn-product-image {
     width: 100%;
     height: 100%;
-    object-fit: cover;
     display: block;
     filter: saturate(.9) brightness(.72);
     transition: transform .5s ease
@@ -3726,4 +3725,105 @@ section {
     .enemy-card { padding: 20px 16px; }
     .page-recipy .rai-icon-tile { width: 48px; border-radius: 12px; }
     .page-unite7 .game-logo { width: min(74vw, 250px); }
+}
+
+
+/* Recipy.AI — gentle food-icon pulse animation (no falling motion) */
+.recipy-card .vn-product-art {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #fff;
+}
+
+.recipy-card .recipy-logo-img {
+    position: relative;
+    z-index: 0;
+    transform-origin: center;
+    animation: recipyLogoBreath 8s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.recipy-ecosystem-glow {
+    position: absolute;
+    inset: -18%;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 18% 28%, rgba(116, 214, 55, .15), transparent 31%),
+        radial-gradient(ellipse at 82% 72%, rgba(255, 164, 32, .16), transparent 34%),
+        radial-gradient(ellipse at 52% 48%, rgba(255, 224, 120, .12), transparent 43%);
+    animation: recipyGlowBreath 7s ease-in-out infinite alternate;
+}
+
+.recipy-float-symbol {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(95, 155, 48, .16);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .76);
+    color: #55a92d;
+    font-size: 1.18rem;
+    box-shadow: 0 5px 18px rgba(89, 133, 45, .12);
+    opacity: .76;
+    pointer-events: none;
+    transform-origin: center;
+    animation: recipyIconPulse 5.4s ease-in-out infinite;
+}
+
+.recipy-symbol-one { left: 11%; top: 23%; animation-delay: -.8s; color: #ed9b20b4; }
+.recipy-symbol-two { left: 11%; top: 69%; animation-delay: -2.6s; color: #bea829; }
+.recipy-symbol-three { right: 25%; top: 24%; animation-delay: -1.7s; color: #7e4e06b4; }
+.recipy-symbol-four { right: 20%; top: 70%; animation-delay: -3.8s; color: #e87924; }
+.recipy-symbol-five { right: 8%; top: 49%; animation-delay: -2.2s; color: #6aaa36; }
+
+.recipy-food-glint {
+    position: absolute;
+    z-index: 2;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #f5b52e;
+    box-shadow: 0 0 12px 3px rgba(245, 181, 46, .28);
+    pointer-events: none;
+    animation: recipyGlintPulse 4.5s ease-in-out infinite;
+}
+.recipy-card .food-glint-one { left: 38%; top: 17%; animation-delay: -1.3s; }
+.recipy-card .food-glint-two { right: 42%; bottom: 10%; animation-delay: -3s; }
+
+@keyframes recipyIconPulse {
+    0%, 100% { opacity: .48; transform: translateY(2px) scale(.84) rotate(-5deg); }
+    50% { opacity: .96; transform: translateY(-2px) scale(1.12) rotate(4deg); }
+}
+@keyframes recipyLogoBreath {
+    from { transform: scale(.985); }
+    to { transform: scale(1.025); }
+}
+@keyframes recipyGlowBreath {
+    from { transform: scale(.96); opacity: .62; }
+    to { transform: scale(1.06); opacity: 1; }
+}
+@keyframes recipyGlintPulse {
+    0%, 100% { opacity: .12; transform: scale(.65); }
+    50% { opacity: .9; transform: scale(1.35); }
+}
+
+.recipy-card:hover .recipy-float-symbol { animation-duration: 3.8s; }
+.recipy-card:hover .recipy-logo-img { animation-duration: 5s; }
+
+@media (max-width: 575px) {
+    .recipy-float-symbol { width: 30px; height: 30px; border-radius: 10px; font-size: .95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .recipy-card .recipy-logo-img,
+    .recipy-ecosystem-glow,
+    .recipy-float-symbol,
+    .recipy-food-glint { animation: none !important; }
+    .recipy-card .recipy-logo-img { transform: none; }
+    .recipy-float-symbol { opacity: .7; }
 }
